@@ -6,6 +6,7 @@ import About from './Components/About';
 import Signup from './Components/Signup';
 import Login from './Components/Login';
 import Packages from './Components/Packages';
+import {Navigate, outlet} from 'react-router-dom'
 
 const App = () => {
   const router = createBrowserRouter([

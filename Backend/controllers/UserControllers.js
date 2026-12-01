@@ -120,4 +120,25 @@ const login = async (req, res) => {
     }
 };
 
-module.exports = { signup, login }
+const me = async (req, res) => {
+    try {
+        const user = await User.findById(req.user.id).select('-password');
+        if (!user) {
+            return res.status(401).json({ success: false, message: 'User not found' });
+        }
+        return res.status(200).json({ success: true, user });
+    } catch (error) {
+        return res.status(500).json({success:false, message:"internal Server error"})
+    }
+}
+
+const logout = (req, res) => {
+    res.clearCookie('token', {
+        httpOnly: true,
+        secure: process.env.NODE_ENV === 'production',
+        sameSite: 'lax',
+    });
+    return res.status(200).json({ success: true, message: "Logged out" });
+}
+
+module.exports = { signup, login, me, logout }

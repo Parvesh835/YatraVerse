@@ -6,9 +6,11 @@ import image from '../assets/login.png'
 import axios from "axios"
 import or_small from '../assets/or.png';
 import {Link} from 'react-router-dom'
+import { useNavigate } from 'react-router-dom';
 
 const Login = () => {
 
+  const navigate = useNavigate();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
 
@@ -18,13 +20,16 @@ const Login = () => {
 
     try {
       const response = await axios.post(
-        "http://localhost:8888/auth/signup",
-        email,
-        password
-      )
+        "http://localhost:8888/auth/login",
+        { email, password }
+      );
+
+      localStorage.setItem("token", response.data.token);
+      navigate("/")
+
     } catch (error) {
-      console.log(errpr);
-      console.log("Something went wrong during submmiting data")
+      console.log(error);
+      console.log("Something went wrong during submmiting data") 
     }
   }
 
