@@ -1,7 +1,7 @@
-import {navigate, Outlet, outlet, useLocation} from 'react-router-dom';
+import {Navigate, Outlet,  useLocation} from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 
-const ProtectedRoute = () => {
+const ProtectedRoute = ({ allowedRoles }) => {
     const { user, loading } = useAuth();
     const location = useLocation();
 

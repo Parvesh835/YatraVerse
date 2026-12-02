@@ -8,6 +8,8 @@ import Login from './Components/Login';
 import Packages from './Components/Packages';
 import GuestRoute from './routes/GuestRoute';
 import ProtectedRoute from './routes/ProtectedRoute';
+import Admin_layout from './layouts/Admin_layout';
+import Admin from './Components/Admin';
 
 const App = () => {
   const router = createBrowserRouter([
