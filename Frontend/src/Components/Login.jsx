@@ -5,10 +5,14 @@ import { MdOutlinePassword } from "react-icons/md";
 import image from '../assets/login.png'
 import axios from "axios"
 import or_small from '../assets/or.png';
-import {Link} from 'react-router-dom'
-import { useNavigate } from 'react-router-dom';
+import { Link, useNavigate, useLocation } from 'react-router-dom'
+import { useAuth } from '../context/AuthContext';
 
 const Login = () => {
+
+  const { login } = useAuth();
+  const location = useLocation();
+  const [error, setError] = useState('');
 
   const navigate = useNavigate();
   const [email, setEmail] = useState("");
@@ -17,8 +21,11 @@ const Login = () => {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    setError('');
 
     try {
+      const user = await login(email, password);
+      const from = location.state?.from?.pathname;
       const response = await axios.post(
         "http://localhost:8888/auth/login",
         { email, password }

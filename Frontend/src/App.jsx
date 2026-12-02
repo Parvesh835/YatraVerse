@@ -6,7 +6,8 @@ import About from './Components/About';
 import Signup from './Components/Signup';
 import Login from './Components/Login';
 import Packages from './Components/Packages';
-import {Navigate, outlet} from 'react-router-dom'
+import GuestRoute from './routes/GuestRoute';
+import ProtectedRoute from './routes/ProtectedRoute';
 
 const App = () => {
   const router = createBrowserRouter([
@@ -14,17 +15,37 @@ const App = () => {
       path: '/',
       element: <Layout />,
       children: [
-        { path: "/", element: <Home/> },
+        { index: true, element: <Home /> },
         { path: "/about", element: <About /> },
-        {path: '/signup', element: <Signup/>},
-        {path: '/login', element: <Login/>},
-        {path: '/packages', element: <Packages/>},
-      ]
+        { path: '/packages', element: <Packages /> },
+        
+        {
+          element: <GuestRoute />,
+          children: [
+            { path: '/signup', element: <Signup /> },
+            { path: '/login', element: <Login /> },
+          ],
+        },
+
+        {
+          element: <ProtectedRoute />,
+          children: [
+
+          ],
+        },
+      ],
     },
     {
-      path: "/admin",
-    }
-  ])
+      element: <ProtectedRoute allowedRoles={['admin']} />,
+      children: [
+        {
+          path: '/admin',
+          element: <Admin_layout />,
+          children: [{ index: true, element: <Admin /> }],
+        },
+      ],
+    },
+  ]);
   return (
     <div>
       <RouterProvider router={router} />

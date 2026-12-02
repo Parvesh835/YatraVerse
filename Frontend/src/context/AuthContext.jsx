@@ -1,10 +1,12 @@
 import { createContext, useContext, useEffect, useState } from "react";
 import axios from 'axios';
 
-const API = import.meta.env.VITE_API_URL || 'http"//localhost:8888';
+const API = import.meta.env.VITE_API_URL || 'http://localhost:8888';
 axios.defaults.withCredentials = true;
 
-const AuthContext = ({ children }) => {
+const AuthContext = createContext(null)
+
+export const AuthProvider = ({ children }) => {
     const [user, setUser] = useState(null);
     const [loading, setLoading] = useState(true);
 
